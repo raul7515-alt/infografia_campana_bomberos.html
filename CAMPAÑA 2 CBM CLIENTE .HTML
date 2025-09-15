@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Campaña de Captación de Socios - Bomberos Maipú</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+        }
+        #map {
+            height: 500px;
+            border-radius: 0.75rem; /* rounded-xl */
+            z-index: 0;
+        }
+        .location-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.3s;
+        }
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        #map-modal-container {
+            height: 400px;
+            width: 100%;
+            border-radius: 0.5rem;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-[#d32f2f] text-white p-6 shadow-lg">
+        <div class="container mx-auto text-center">
+            <h1 class="text-3xl md:text-4xl font-extrabold">Panel Estratégico de Campaña</h1>
+            <p class="mt-2 text-lg font-light">Captación de Socios - Cuerpo de Bomberos de Maipú</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-md flex flex-col justify-center items-center text-center">
+                <span class="text-6xl font-extrabold text-[#003f5c]">15</span>
+                <h3 class="mt-2 text-xl font-bold">Puntos Totales</h3>
+                <p class="text-gray-600 mt-1">Ubicaciones estratégicas.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md flex flex-col justify-center items-center text-center">
+                <span class="text-6xl font-extrabold text-blue-600">3.000</span>
+                <h3 class="mt-2 text-xl font-bold">Meta de Socios</h3>
+                <p class="text-gray-600 mt-1">Objetivo principal de la campaña.</p>
+            </div>
+             <div class="bg-white p-6 rounded-xl shadow-md flex flex-col justify-center items-center text-center">
+                <span class="text-6xl font-extrabold text-green-600">$21M</span>
+                <h3 class="mt-2 text-xl font-bold">Proyección de Captación Total</h3>
+                <p class="text-gray-600 mt-1">Potencial de la campaña.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md flex flex-col justify-center items-center text-center">
+                <span class="text-6xl font-extrabold text-[#ff764a]">24</span>
+                <h3 class="mt-2 text-xl font-bold">Captadores Máx.</h3>
+                <p class="text-gray-600 mt-1">Equipo máx. diario en terreno.</p>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold text-center mb-2">Mapa de Puntos Estratégicos</h2>
+            <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">Visualización geográfica de todas las ubicaciones seleccionadas para la campaña. Use el mapa para explorar la distribución y planificar la logística del equipo en terreno.</p>
+            <div id="map"></div>
+        </div>
+        
+        <div class="mt-8 bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold text-center mb-8">Lista Interactiva de Puntos Estratégicos</h2>
+            <div class="space-y-8">
+                <div>
+                    <h3 class="text-xl font-bold border-b-2 border-[#003f5c] pb-2 mb-4 text-[#003f5c]">🛒 Supermercados (7 Puntos)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="lid-pajaritos-2689" data-lat="-33.50283" data-lng="-70.75607" data-name="Líder - Av. Pajaritos 2689"><div><h4 class="font-bold text-lg">Líder</h4><p class="text-gray-600">Av. Pajaritos 2689, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="lid-pajaritos-4500" data-lat="-33.48210" data-lng="-70.74710" data-name="Líder - Av. Pajaritos 4500"><div><h4 class="font-bold text-lg">Líder</h4><p class="text-gray-600">Av. Pajaritos 4500, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="lid-vespucio-1955" data-lat="-33.47189" data-lng="-70.75778" data-name="Líder - Av. Américo Vespucio 1955"><div><h4 class="font-bold text-lg">Líder</h4><p class="text-gray-600">Av. Américo Vespucio 1955, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="lid-tres-poniente-900" data-lat="-33.519631" data-lng="-70.779148" data-name="Líder - Av. Tres Poniente 900"><div><h4 class="font-bold text-lg">Líder</h4><p class="text-gray-600">Av. Tres Poniente 900, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="jum-santiago-bueras" data-lat="-33.496752" data-lng="-70.758095" data-name="Jumbo - Santiago Bueras"><div><h4 class="font-bold text-lg">Jumbo</h4><p class="text-gray-600">Av. Pajaritos 2645, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="jum-mall-arauco" data-lat="-33.48034" data-lng="-70.75159" data-name="Jumbo - (en Mall Arauco)"><div><h4 class="font-bold text-lg">Jumbo</h4><p class="text-gray-600">Av. Américo Vespucio 399, Maipú (en Mall Arauco)</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="tot-pajaritos-1948" data-lat="-33.505713" data-lng="-70.757622" data-name="Tottus - Av. Pajaritos 1948"><div><h4 class="font-bold text-lg">Tottus</h4><p class="text-gray-600">Av. Pajaritos 1948, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold border-b-2 border-[#7a5195] pb-2 mb-4 text-[#7a5195]">🛍️ Centros Comerciales (2 Puntos)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="mall-arauco" data-lat="-33.4829" data-lng="-70.7503" data-name="Mall Arauco Maipú"><div><h4 class="font-bold text-lg">Mall Arauco Maipú</h4><p class="text-gray-600">Av. Américo Vespucio 399, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="mall-oeste" data-lat="-33.5162" data-lng="-70.7167" data-name="Mallplaza Oeste"><div><h4 class="font-bold text-lg">Mallplaza Oeste</h4><p class="text-gray-600">Av. Américo Vespucio 1501, Cerrillos</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold border-b-2 border-[#ffa600] pb-2 mb-4 text-[#ffa600]">🌳 Puntos Cívicos (2 Puntos)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="plaza-maipu" data-lat="-33.51005" data-lng="-70.75658" data-name="Plaza de Maipú"><div><h4 class="font-bold text-lg">Plaza de Maipú</h4><p class="text-gray-600">Av. Pajaritos con Av. 5 de Abril, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="espacio-urbano" data-lat="-33.51107" data-lng="-70.75785" data-name="Espacio Urbano"><div><h4 class="font-bold text-lg">Espacio Urbano</h4><p class="text-gray-600">Av. Los Pajaritos 1790, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold border-b-2 border-[#ef5675] pb-2 mb-4 text-[#ef5675]">🚇 Estaciones de Metro (4 Puntos)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="metro-del-sol" data-lat="-33.489469" data-lng="-70.753149" data-name="Estación Del Sol"><div><h4 class="font-bold text-lg">Estación Del Sol</h4><p class="text-gray-600">Av. Pajaritos con Av. Américo Vespucio, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="metro-monte-tabor" data-lat="-33.48195" data-lng="-70.74531" data-name="Estación Monte Tabor"><div><h4 class="font-bold text-lg">Estación Monte Tabor</h4><p class="text-gray-600">Av. Pajaritos 5500, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="metro-santiago-bueras" data-lat="-33.496704" data-lng="-70.757097" data-name="Estación Santiago Bueras"><div><h4 class="font-bold text-lg">Estación Santiago Bueras</h4><p class="text-gray-600">Av. Pajaritos con Av. Rafael Riesco, Maipú</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                        <div class="location-card p-5 rounded-lg shadow-md border flex flex-col justify-between" data-id="metro-cerrillos" data-lat="-33.483246" data-lng="-70.695510" data-name="Estación Cerrillos"><div><h4 class="font-bold text-lg">Estación Cerrillos</h4><p class="text-gray-600">Av. Américo Vespucio con Av. P. Aguirre Cerda</p></div><button class="permission-toggle-btn mt-4 px-3 py-1 text-sm font-medium rounded-full w-full">En proceso de aprobación</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold text-center mb-8">Estrategia de Distribución de Captadores</h2>
+            <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">La asignación de captadores varía según el día para maximizar la cobertura en los puntos de mayor afluencia.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-600">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Segmento</th>
+                            <th scope="col" class="px-6 py-3 text-center">Captadores (Mar - Mié)</th>
+                            <th scope="col" class="px-6 py-3 text-center">Captadores (Jue - Vie)</th>
+                            <th scope="col" class="px-6 py-3 text-center">Captadores (Sáb - Dom)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-white border-b"><td class="px-6 py-4 font-medium">Metro (4 Puntos)</td><td class="px-6 py-4 text-center font-bold">8</td><td class="px-6 py-4 text-center font-bold">8</td><td class="px-6 py-4 text-center font-bold text-gray-400">0</td></tr>
+                        <tr class="bg-gray-50 border-b"><td class="px-6 py-4 font-medium">Plaza Maipú</td><td class="px-6 py-4 text-center font-bold">4</td><td class="px-6 py-4 text-center font-bold">4</td><td class="px-6 py-4 text-center font-bold text-gray-400">0</td></tr>
+                        <tr class="bg-white border-b"><td class="px-6 py-4 font-medium">Malls (2 Puntos)</td><td class="px-6 py-4 text-center font-bold text-gray-400">0</td><td class="px-6 py-4 text-center font-bold">6</td><td class="px-6 py-4 text-center font-bold">8</td></tr>
+                        <tr class="bg-gray-50 border-b"><td class="px-6 py-4 font-medium">Supermercados (7 Puntos)</td><td class="px-6 py-4 text-center font-bold">6</td><td class="px-6 py-4 text-center font-bold">6</td><td class="px-6 py-4 text-center font-bold">6</td></tr>
+                        <tr class="bg-gray-200"><td class="px-6 py-4 font-extrabold">TOTAL POR TURNO</td><td class="px-6 py-4 text-center font-extrabold text-lg">18</td><td class="px-6 py-4 text-center font-extrabold text-lg">24</td><td class="px-6 py-4 text-center font-extrabold text-lg">14</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold text-center mb-8">Resumen General de Campaña</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-600">
+                    <tbody>
+                        <tr class="border-b"><td class="px-6 py-3 font-medium">Proyección de Captación Total</td><td class="px-6 py-3 text-right font-bold text-lg text-green-600">$21.000.000</td></tr>
+                        <tr class="border-b"><td class="px-6 py-3 font-medium">Proyección Total de Socios</td><td class="px-6 py-3 text-right font-bold text-lg text-blue-600">3.000 Socios</td></tr>
+                        <tr class="border-b"><td class="px-6 py-3 font-medium">Fechas de Campaña</td><td class="px-6 py-3 text-right font-bold">22/Sep - 30/Oct</td></tr>
+                        <tr class="border-b"><td class="px-6 py-3 font-medium">Duración Activa</td><td class="px-6 py-3 text-right font-bold">33 Días</td></tr>
+                        <tr class="border-b"><td class="px-6 py-3 font-medium">Total Turnos AM / PM</td><td class="px-6 py-3 text-right font-bold">33 AM / 33 PM</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold text-center mb-8">Planificación de Carro Bomba</h2>
+             <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">Calendario de solicitud para la presencia del carro bomba en puntos de alta visibilidad, coordinado con los días de mayor afluencia de captadores.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-600">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Ubicación</th>
+                            <th scope="col" class="px-6 py-3">Días de Solicitud</th>
+                            <th scope="col" class="px-6 py-3">Horario Sugerido</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-white border-b"><td class="px-6 py-4 font-medium">Plaza de Maipú</td><td class="px-6 py-4">Martes a Viernes</td><td class="px-6 py-4">10:00 a 14:00 y de 15:00 a 19:00</td></tr>
+                        <tr class="bg-gray-50 border-b"><td class="px-6 py-4 font-medium">Mall Arauco Maipú</td><td class="px-6 py-4">Jueves a Domingo</td><td class="px-6 py-4">11:00 a 14:00 y de 15:00 a 19:00 (Opcional)</td></tr>
+                        <tr class="bg-white"><td class="px-6 py-4 font-medium">Mallplaza Oeste</td><td class="px-6 py-4">Jueves a Domingo</td><td class="px-6 py-4">11:00 a 14:00 y de 15:00 a 19:00 (Opcional)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+    
+    <footer class="text-center p-4 mt-8 text-gray-500 text-sm">
+        <p>Panel Estratégico generado para el Cuerpo de Bomberos de Maipú.</p>
+    </footer>
+
+    <div id="map-modal" class="fixed inset-0 bg-black bg-opacity-60 z-50 hidden flex justify-center items-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl transform transition-transform duration-300 scale-95">
+            <div class="p-4 border-b flex justify-between items-center">
+                <h3 id="modal-title" class="text-xl font-bold text-gray-800">Ubicación</h3>
+                <button id="close-modal-btn" class="text-gray-500 hover:text-gray-900 text-3xl leading-none">&times;</button>
+            </div>
+            <div class="p-4">
+                <div id="map-modal-container"></div>
+                <div id="coord-display" class="text-center text-sm text-gray-600 mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : { apiKey: "DEMO", authDomain: "DEMO", projectId: "DEMO" };
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'bomberos-maipu-demo';
+
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            const auth = getAuth(app);
+            
+            const pointsOfInterest = [
+                { id: "lid-pajaritos-2689", lat: -33.50283, lng: -70.75607, name: "Líder - Av. Pajaritos 2689", type: "supermercado" },
+                { id: "lid-pajaritos-4500", lat: -33.48210, lng: -70.74710, name: "Líder - Av. Pajaritos 4500", type: "supermercado" },
+                { id: "lid-vespucio-1955", lat: -33.47189, lng: -70.75778, name: "Líder - Av. Américo Vespucio 1955", type: "supermercado" },
+                { id: "lid-tres-poniente-900", lat: -33.519631, lng: -70.779148, name: "Líder - Av. Tres Poniente 900", type: "supermercado" },
+                { id: "tot-pajaritos-1948", lat: -33.505713, lng: -70.757622, name: "Tottus - Pajaritos", type: "supermercado" },
+                { id: "jum-santiago-bueras", lat: -33.496752, lng: -70.758095, name: "Jumbo - Santiago Bueras", type: "supermercado" },
+                { id: "jum-mall-arauco", lat: -33.48034, lng: -70.75159, name: "Jumbo - Mall Arauco Maipú", type: "supermercado" },
+                { id: "mall-arauco", lat: -33.4829, lng: -70.7503, name: "Mall Arauco Maipú", type: "mall" },
+                { id: "mall-oeste", lat: -33.5162, lng: -70.7167, name: "Mallplaza Oeste", type: "mall" },
+                { id: "metro-del-sol", lat: -33.489469, lng: -70.753149, name: "Estación de Metro: Del Sol", type: "metro" },
+                { id: "metro-monte-tabor", lat: -33.48195, lng: -70.74531, name: "Estación de Metro: Monte Tabor", type: "metro" },
+                { id: "metro-santiago-bueras", lat: -33.496704, lng: -70.757097, name: "Estación de Metro: Santiago Bueras", type: "metro" },
+                { id: "metro-cerrillos", lat: -33.483246, lng: -70.695510, name: "Estación de Metro: Cerrillos", type: "metro" },
+                { id: "plaza-maipu", lat: -33.51005, lng: -70.75658, name: "Plaza de Maipú", type: "punto cívico" },
+                { id: "espacio-urbano", lat: -33.51107, lng: -70.75785, name: "Espacio Urbano (Pajaritos 1790)", type: "punto cívico" }
+            ];
+            
+            const map = L.map('map').setView([-33.50, -70.75], 13);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+            const createIcon = (color) => L.divIcon({ html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24" fill="${color}" width="32px" height="32px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>`, className: '', iconSize: [32, 32], iconAnchor: [16, 32], popupAnchor: [0, -32] });
+            const icons = { supermercado: createIcon('#003f5c'), mall: createIcon('#7a5195'), metro: createIcon('#ef5675'), 'punto cívico': createIcon('#ffa600') };
+            pointsOfInterest.forEach(p => L.marker([p.lat, p.lng], { icon: icons[p.type] }).bindPopup(`<b>${p.name}</b>`).addTo(map));
+            fetch('https://raw.githubusercontent.com/joaquin-fuenzalida/leaflet-maps/main/maipu.geojson').then(r => r.json()).then(d => L.geoJSON(d, { style: { color: "#d32f2f", weight: 3, opacity: 0.7, fillOpacity: 0.05 }}).addTo(map));
+
+            const mapModalElement = document.getElementById('map-modal');
+            const mapModalTitle = mapModalElement.querySelector('#modal-title');
+            const closeMapModalBtn = mapModalElement.querySelector('#close-modal-btn');
+            const locationCards = document.querySelectorAll('.location-card');
+            const coordDisplay = mapModalElement.querySelector('#coord-display');
+            let mapModal = null;
+
+            const openMapModal = (lat, lng, name) => {
+                mapModalTitle.textContent = name;
+                mapModalElement.classList.remove('hidden');
+                setTimeout(() => { mapModalElement.querySelector('div').classList.remove('scale-95'); }, 10);
+                if (mapModal) { mapModal.remove(); }
+                mapModal = L.map('map-modal-container').setView([lat, lng], 17);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapModal);
+                L.marker([lat, lng], { draggable: false }).addTo(mapModal).bindPopup(name).openPopup();
+                coordDisplay.innerHTML = `Coordenadas: <strong>${lat.toFixed(5)}, ${lng.toFixed(5)}</strong>`;
+                setTimeout(() => { mapModal.invalidateSize(); }, 100);
+            };
+
+            const closeMapModal = () => {
+                mapModalElement.querySelector('div').classList.add('scale-95');
+                setTimeout(() => { mapModalElement.classList.add('hidden'); }, 300);
+            };
+
+            const updateCardUI = (card, isApproved) => {
+                const button = card.querySelector('.permission-toggle-btn');
+                if (isApproved) {
+                    card.classList.remove('bg-red-100');
+                    card.classList.add('bg-green-100');
+                    button.classList.remove('bg-yellow-400', 'hover:bg-yellow-500', 'text-yellow-800');
+                    button.classList.add('bg-green-500', 'hover:bg-green-600', 'text-white');
+                    button.textContent = 'Permiso Aprobado';
+                } else {
+                    card.classList.remove('bg-green-100');
+                    card.classList.add('bg-red-100');
+                    button.classList.remove('bg-green-500', 'hover:bg-green-600', 'text-white');
+                    button.classList.add('bg-yellow-400', 'hover:bg-yellow-500', 'text-yellow-800');
+                    button.textContent = 'En proceso de aprobación';
+                }
+            };
+            
+            locationCards.forEach(card => {
+                const button = card.querySelector('.permission-toggle-btn');
+
+                card.classList.add('bg-red-100');
+                button.classList.add('bg-yellow-400', 'hover:bg-yellow-500', 'text-yellow-800');
+                
+                card.addEventListener('click', (e) => {
+                    if (e.target !== button) {
+                        openMapModal(parseFloat(card.dataset.lat), parseFloat(card.dataset.lng), card.dataset.name);
+                    }
+                });
+            });
+
+            closeMapModalBtn.addEventListener('click', closeMapModal);
+            mapModalElement.addEventListener('click', (e) => {
+                if (e.target.id === 'map-modal') { closeMapModal(); }
+            });
+
+            async function setupFirebaseListeners() {
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    
+                    const permissionsCollection = collection(db, `artifacts/${appId}/public/data/permissions`);
+                    
+                    locationCards.forEach(card => {
+                        const pointId = card.dataset.id;
+                        if (!pointId) return;
+
+                        const docRef = doc(permissionsCollection, pointId);
+
+                        onSnapshot(docRef, (docSnap) => {
+                            const data = docSnap.data();
+                            const isApproved = data ? data.isApproved : false;
+                            updateCardUI(card, isApproved);
+                        });
+
+                        card.querySelector('.permission-toggle-btn').addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            const currentStatus = card.classList.contains('bg-green-100');
+                            setDoc(docRef, { isApproved: !currentStatus });
+                        });
+                    });
+                } catch (error) {
+                    console.error("Error connecting to Firebase:", error);
+                }
+            }
+            
+            setupFirebaseListeners();
+        });
+    </script>
+
+</body>
+</html>
